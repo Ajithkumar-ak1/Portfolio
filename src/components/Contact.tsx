@@ -244,6 +244,20 @@ export default function Contact() {
           done("MESSAGE DELIVERED. THE WINDOW IS CLOSED. I WILL WRITE BACK SOON.");
           return;
         }
+        if (res.status === 429) {
+          busy = false;
+          setLocked(false);
+          reset();
+          say("TOO MANY MESSAGES SENT RECENTLY. PLEASE WAIT A MINUTE AND TRY AGAIN.", true);
+          return;
+        }
+        if (res.status === 422) {
+          busy = false;
+          setLocked(false);
+          reset();
+          say("PLEASE CHECK YOUR NAME, EMAIL, AND MESSAGE AND TRY AGAIN.", true);
+          return;
+        }
       } catch {
         /* fall through to the mailto fallback */
       }
@@ -412,11 +426,11 @@ export default function Contact() {
         <div className="ct-head">
           <h2 className="ct-h">[CONTACT]</h2>
           <p className="ct-t">
-            HAVE A PROJECT, AN IDEA,
+            HIRING FOR AN AI ENGINEER ROLE,
             <br />
-            OR JUST WANT TO SAY HELLO?
+            OR WANT TO SAY HELLO?
             <br />
-            LET’S BUILD SOMETHING REAL.
+            LET’S TALK.
           </p>
         </div>
 
@@ -476,15 +490,28 @@ export default function Contact() {
               COPY MESSAGE
             </button>
           </div>
+          <nav className="ct-links" aria-label="Direct links">
+            <a href={`mailto:${site.email}`}>Email</a>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href={site.links.leetcode} target="_blank" rel="noopener noreferrer">
+              LeetCode
+            </a>
+            <a href={site.links.codeforces} target="_blank" rel="noopener noreferrer">
+              Codeforces
+            </a>
+            <a href={site.resumeUrl} download="Ajith_Kumar_Resume.pdf">
+              Resume (PDF)
+            </a>
+          </nav>
         </form>
 
         <div className="ct-win">
-          <div
-            className="win"
-            ref={winRef}
-            role="img"
-            aria-label="Illustration of a window with shutters. A character in a suit leans out to catch your message."
-          >
+          <div className="win" ref={winRef}>
             <div className="w-fr" />
             <div className="w-lint" />
             <div className="w-in" ref={zoneRef}>
@@ -505,7 +532,7 @@ export default function Contact() {
                   ref={chRef}
                   className="w-ch"
                   src={character}
-                  alt=""
+                  alt="Inked illustration of Ajith Kumar leaning out of a shuttered window to catch your paper plane"
                   unoptimized
                   sizes="(max-width: 820px) 80vw, 460px"
                   style={{ left: "0.00%", top: "23.27%", width: "75.88%" }}

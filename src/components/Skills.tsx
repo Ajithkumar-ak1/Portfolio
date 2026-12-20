@@ -1,5 +1,36 @@
 import Reveal from "./Reveal";
 
+const skillGroups = [
+  {
+    category: "Languages",
+    items: ["Python", "C++"],
+  },
+  {
+    category: "LLM & RAG",
+    items: ["Transformers", "LLMs", "RAG", "Hybrid Search", "Knowledge Graphs", "LangChain", "Vector Databases (Qdrant)"],
+  },
+  {
+    category: "Agentic AI",
+    items: ["LangGraph", "CrewAI", "AutoGen", "OpenAI SDK", "Google ADK"],
+  },
+  {
+    category: "Production AI",
+    items: ["Guardrails", "LLM Evaluation", "Monitoring"],
+  },
+  {
+    category: "Backend & Data",
+    items: ["FastAPI", "MongoDB"],
+  },
+  {
+    category: "Frontend",
+    items: ["React", "Tailwind CSS"],
+  },
+  {
+    category: "Tools",
+    items: ["Git", "GitHub", "Docker", "Postman"],
+  },
+] as const;
+
 export default function Skills() {
   return (
     <section id="skills" className="sec">
@@ -7,7 +38,7 @@ export default function Skills() {
       <div className="sk">
         <Reveal className="pn tone">
           <p className="lead">
-            I work across <em>FULL-STACK ENGINEERING</em>, <em>AI</em> and <em>PRODUCT DESIGN</em>, from the first
+            I work across <em>AI ENGINEERING</em>, <em>LLM SYSTEMS</em> and <em>FULL-STACK APPS</em>, from the first
             sketch to the day it ships.
           </p>
         </Reveal>
@@ -35,6 +66,22 @@ export default function Skills() {
                 SHIP
               </text>
             </svg>
+          </div>
+        </Reveal>
+        <Reveal className="pn tone full">
+          <div className="sk-groups">
+            {skillGroups.map((group) => (
+              <div key={group.category} className="sk-group">
+                <h3 className="sk-cat">{group.category}</h3>
+                <div className="sk-stickers">
+                  {group.items.map((item) => (
+                    <span key={item} className="sk-tag">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
         <Reveal className="pn tone full">

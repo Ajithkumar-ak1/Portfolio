@@ -4,12 +4,19 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.title}`,
+  metadataBase: new URL(site.url),
+  title: `${site.name} — ${site.positioning}`,
   description: site.description,
   openGraph: {
-    title: `${site.name} — ${site.title}`,
+    title: `${site.name} — ${site.positioning}`,
     description: site.description,
+    url: site.url,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.positioning}`,
+    description: site.description,
   },
 };
 

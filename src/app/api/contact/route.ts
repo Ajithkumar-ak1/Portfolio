@@ -43,8 +43,8 @@ export async function POST(req: Request) {
   if (limited(ip)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !to) {
+  const to = process.env.CONTACT_TO_EMAIL || "ajithkumar.proff@gmail.com";
+  if (!apiKey) {
     // Not configured: the client falls back to opening the visitor's email app.
     return NextResponse.json({ error: "not_configured" }, { status: 501 });
   }

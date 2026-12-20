@@ -24,9 +24,9 @@ export default function Hero() {
       <HeroMotion>
         <div className="h-t1">
           <span className="h-t1-in">
-            FULL-STACK
+            AI ENGINEER
             <br />
-            AI &amp; DESIGN
+            OPEN TO ROLES
           </span>
         </div>
         <nav className="h-nav" aria-label="Primary">
@@ -136,6 +136,12 @@ export default function Hero() {
         <div className="h-btnw h-expw">
           <a className="h-btn h-exp" href="#projects">
             EXPLORE PROJECTS <span>▶</span>
+          </a>
+        </div>
+        {/* TODO: Replace public/resume.pdf with your actual resume PDF. */}
+        <div className="h-btnw h-resw">
+          <a className="h-btn h-res" href="/resume.pdf" download="Ajith_Kumar_Resume.pdf">
+            DOWNLOAD RESUME <span>▶</span>
           </a>
         </div>
       </HeroMotion>

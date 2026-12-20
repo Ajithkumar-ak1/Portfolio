@@ -1,10 +1,20 @@
 export const site = {
   name: "Ajith Kumar",
   title: "AI Engineer & Product Builder",
+  positioning: "AI Engineer · Open to full-time roles",
   description:
-    "Portfolio of Ajith Kumar, an AI engineer and product builder who ships smart AI systems and full-stack web applications as an independent freelancer.",
+    "Portfolio of Ajith Kumar — AI Engineer open to full-time roles. Building RAG systems with page-level citations, LLM apps, and agent workflows with Python, FastAPI, Qdrant, and React.",
+  url: "https://1ajithkumar.vercel.app",
   /** Shown in the contact form's fallback message and used for the mailto: link. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "you@example.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "ajithkumar.proff@gmail.com",
+  // TODO: Replace public/resume.pdf with your actual resume PDF.
+  resumeUrl: "/resume.pdf",
+  links: {
+    linkedin: "https://www.linkedin.com/in/ajithkumar-mm/",
+    github: "https://github.com/Ajithkumar-ak1",
+    leetcode: "https://leetcode.com/u/1ajithkumar/",
+    codeforces: "https://codeforces.com/profile/ajithkumar_official",
+  },
 };
 
 export const navLinks = [
@@ -14,33 +24,3 @@ export const navLinks = [
   { href: "#projects", label: "PROJECTS" },
   { href: "#contact", label: "CONTACT" },
 ] as const;
-
-export type Project = {
-  label: string;
-  title: string;
-  description: string;
-  tags: string[];
-  /** Optional link. When set, the whole card becomes a link. */
-  href?: string;
-};
-
-export const projects: Project[] = [
-  {
-    label: "PROJECT 01",
-    title: "MEETAI",
-    description: "AI-powered meeting assistant for smart summaries and action items.",
-    tags: ["PYTHON", "GEN AI"],
-  },
-  {
-    label: "PROJECT 02",
-    title: "E-COMMERCE PLATFORM",
-    description: "Full-stack online store built for speed, scale, and seamless UX.",
-    tags: ["NEXT.JS", "JS", "DB"],
-  },
-  {
-    label: "PROJECT 03",
-    title: "THIS PORTFOLIO",
-    description: "The comic-style story site you are looking at.",
-    tags: ["NEXT.JS", "CSS", "JS"],
-  },
-];

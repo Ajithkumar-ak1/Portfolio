@@ -24,13 +24,12 @@ The form posts to `src/app/api/contact/route.ts`, which sends the message throug
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Your address. Shown in the fallback message and used for the `mailto:` fallback. |
-| `CONTACT_TO_EMAIL` | Where messages are delivered. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Your address (`ajithkumar.proff@gmail.com`). Shown in the fallback message, direct links, and `mailto:` fallback. |
+| `CONTACT_TO_EMAIL` | Where messages are delivered (defaults to `ajithkumar.proff@gmail.com`). |
 | `RESEND_API_KEY` | Your Resend API key. |
-| `CONTACT_FROM_EMAIL` | Sender, on a domain you verified in Resend. The default only works for testing. |
+| `CONTACT_FROM_EMAIL` | Sender, on a domain you verified in Resend. The default (`Portfolio <onboarding@resend.dev>`) only works for testing. |
 
-If `RESEND_API_KEY` or `CONTACT_TO_EMAIL` is missing, the API answers `501` and the page falls back to opening the
-visitor's email app with the message filled in (`mailto:`). The route also has a honeypot field, input validation
+If `RESEND_API_KEY` is missing, the API answers `501` and the page falls back to opening the visitor's email app with the message filled in (`mailto:`). The route also has a honeypot field, input validation
 and a small per-IP rate limit (in memory, per server instance; use a shared store such as Upstash if you scale out).
 
 The mail is only sent after the plane reaches the window: dragging it there, or pressing **Launch message**, which
@@ -40,8 +39,8 @@ flies the plane in for you (that path keeps the form usable with a keyboard and 
 
 | What | Where |
 | --- | --- |
-| Name, title, SEO description, email | `src/lib/site.ts` |
-| Projects (title, text, tags, optional `href`) | `src/lib/site.ts` → `projects` |
+| Name, title, SEO description, email, links | `src/lib/site.ts` |
+| Projects (title, problem, built, tags, demo/GitHub URLs) | `src/data/projects.ts` |
 | Hero, About, Skills copy | `src/components/Hero.tsx`, `About.tsx`, `Skills.tsx` |
 | Colours, sizes, breakpoints, animation timings | `src/app/globals.css` |
 | Window animation (spring, shutters, character) | `src/components/Contact.tsx` (`render`, `tick`) |
